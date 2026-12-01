@@ -1,0 +1,13 @@
+# Install a matching PyTorch/torchvision build for your CUDA or CPU environment.
+# The pair below was used for the release CPU checks.
+torch==2.5.1
+torchvision==0.20.1
+faster-coco-eval==1.6.5
+PyYAML>=6.0
+numpy>=1.23
+scipy>=1.10
+Pillow>=9.4
+packaging>=23.0
+matplotlib>=3.7
+tensorboard>=2.13
+rich>=13.0

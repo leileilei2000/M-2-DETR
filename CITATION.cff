@@ -1,0 +1,41 @@
+cff-version: 1.2.0
+message: 'If you use this code in your research, please cite the paper in preferred-citation.'
+type: software
+title: 'DEIM-RGBT: Code accompanying IEEE TGRS article 11701379'
+authors:
+  - family-names: Hao
+    given-names: Lei
+  - family-names: Liu
+    given-names: Chang
+  - family-names: Xu
+    given-names: Lina
+  - family-names: Zhang
+    given-names: Yuxiang
+  - family-names: Du
+    given-names: Bo
+  - family-names: Dong
+    given-names: Yanni
+license: Apache-2.0
+preferred-citation:
+  type: article
+  authors:
+    - family-names: Hao
+      given-names: Lei
+    - family-names: Liu
+      given-names: Chang
+    - family-names: Xu
+      given-names: Lina
+    - family-names: Zhang
+      given-names: Yuxiang
+    - family-names: Du
+      given-names: Bo
+    - family-names: Dong
+      given-names: Yanni
+  title: ' $\$ $ ^{2} $\$ $ ?>-DETR: Toward Fast-Convergent Multimodal Object Detection With Dense Matching and Adaptive Denoising'
+  journal: IEEE Transactions on Geoscience and Remote Sensing
+  year: 2026
+  volume: '64'
+  start: '5645412'
+  end: '5645412'
+  doi: 10.1109/TGRS.2026.3735523
+  url: https://ieeexplore.ieee.org/document/11701379

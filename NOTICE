@@ -1,0 +1,46 @@
+DEIM-RGBT source release
+
+This release is derived from a local copy of DEIM with paired infrared/RGB
+extensions. Original notices in source files and the local Apache-2.0 LICENSE
+are retained. Modified source files identify the release changes; see
+docs/CHANGES.md. This notice does not change any applicable license.
+
+Associated publication
+Lei Hao, Chang Liu, Lina Xu, Yuxiang Zhang, Bo Du, and Yanni Dong.
+IEEE Transactions on Geoscience and Remote Sensing, volume 64, 2026,
+pages 5645412-5645412. IEEE document number: 11701379.
+DOI: 10.1109/TGRS.2026.3735523
+https://doi.org/10.1109/TGRS.2026.3735523
+Please cite this paper when using the code or its associated method in research.
+The supplied publication metadata is recorded in CITATION.bib and CITATION.cff.
+
+DEIM
+Copyright (c) 2024 The DEIM Authors. All Rights Reserved.
+Current upstream licensing notice also identifies:
+Copyright (C) INTELLINDUST INFORMATION TECHNOLOGY (SHENZHEN) CO., LTD.
+and all its affiliates.
+https://github.com/ShihuaHuang95/DEIM
+
+D-FINE
+Copyright (c) 2024 The D-FINE Authors. All Rights Reserved.
+https://github.com/Peterande/D-FINE
+
+RT-DETR
+Copyright (c) 2023 lyuwenyu. All Rights Reserved.
+https://github.com/lyuwenyu/RT-DETR
+
+DETR
+Copyright (c) Facebook, Inc. and its affiliates. All Rights Reserved.
+https://github.com/facebookresearch/detr
+
+torchvision
+Copyright (c) Soumith Chintala 2016. All rights reserved.
+Relevant derived detection utilities retain their source attributions.
+The BSD 3-Clause license is included in third_party/torchvision-LICENSE.
+https://github.com/pytorch/vision
+
+HGNetv2's source header additionally credits PaddleDetection:
+https://github.com/PaddlePaddle/PaddleDetection
+
+The release name is descriptive and does not imply endorsement by upstream
+authors. Dataset contents and pretrained weights are not included.

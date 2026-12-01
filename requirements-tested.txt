@@ -1,0 +1,14 @@
+# Exact direct dependency versions used in the CPU validation environment.
+# PyTorch build suffixes depend on your CPU/CUDA installation.
+# Transitive dependencies are resolved by pip; this is not a full environment lock.
+torch==2.5.1
+torchvision==0.20.1
+faster-coco-eval==1.6.5
+PyYAML==6.0.3
+numpy==2.2.6
+scipy==1.15.1
+Pillow==11.0.0
+packaging==26.2
+matplotlib==3.10.0
+tensorboard==2.19.0
+rich==13.9.4
