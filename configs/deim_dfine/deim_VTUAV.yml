@@ -1,0 +1,34 @@
+# Release copy of the local experiment configuration; see docs/CHANGES.md.
+__include__:
+- ./dfine_VTUAV.yml
+- ../base/deim.yml
+output_dir: ./outputs/deim_VTUAV
+optimizer:
+  type: AdamW
+  params:
+  - params: ^(?=.*backbone)(?!.*(?:norm|bn)).*$
+    lr: 0.003
+  - params: ^(?=.*(?:norm|bn)).*$
+    weight_decay: 0.0
+  lr: 0.0004
+  betas:
+  - 0.9
+  - 0.999
+  weight_decay: 0.0001
+use_amp: false
+epoches: 53
+flat_epoch: 40
+no_aug_epoch: 12
+train_dataloader:
+  dataset:
+    transforms:
+      policy:
+        epoch:
+        - 4
+        - 40
+        - 41
+  collate_fn:
+    mixup_epochs:
+    - 4
+    - 40
+    stop_epoch: 41

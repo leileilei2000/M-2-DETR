@@ -1,0 +1,54 @@
+# Release copy of the local experiment configuration; see docs/CHANGES.md.
+__include__:
+- ../dataset/dronevehicle.yml
+- ../runtime.yml
+- ../base/dataloader.yml
+- ../base/optimizer.yml
+- ../base/dfine_hgnetv2.yml
+output_dir: ./outputs/dfine_drone_m
+DEIM:
+  backbone: HGNetv2
+HGNetv2:
+  name: B2
+  return_idx:
+  - 1
+  - 2
+  - 3
+  freeze_at: -1
+  freeze_norm: false
+  use_lab: true
+DFINETransformer:
+  num_layers: 4
+  eval_idx: -1
+HybridEncoder:
+  in_channels:
+  - 384
+  - 768
+  - 1536
+  hidden_dim: 256
+  depth_mult: 0.67
+optimizer:
+  type: AdamW
+  params:
+  - params: ^(?=.*backbone)(?!.*(?:norm|bn)).*$
+    lr: 2.0e-05
+  - params: ^(?=.*backbone)(?=.*(?:norm|bn)).*$
+    lr: 2.0e-05
+    weight_decay: 0.0
+  - params: ^(?=.*(?:encoder|decoder))(?=.*(?:norm|bn|bias)).*$
+    weight_decay: 0.0
+  lr: 0.0002
+  betas:
+  - 0.9
+  - 0.999
+  weight_decay: 0.0001
+epoches: 132
+train_dataloader:
+  dataset:
+    transforms:
+      policy:
+        epoch: 120
+  collate_fn:
+    stop_epoch: 120
+    ema_restart_decay: 0.9999
+    base_size_repeat: 6

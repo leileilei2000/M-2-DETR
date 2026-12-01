@@ -1,0 +1,33 @@
+# Release copy of the local experiment configuration; see docs/CHANGES.md.
+__include__:
+- ./dfine_M3FD.yml
+- ../base/deim.yml
+output_dir: ./outputs/deim_M3FD
+optimizer:
+  type: AdamW
+  params:
+  - params: ^(?=.*backbone)(?!.*(?:norm|bn)).*$
+    lr: 0.003
+  - params: ^(?=.*(?:norm|bn)).*$
+    weight_decay: 0.0
+  lr: 0.0004
+  betas:
+  - 0.9
+  - 0.999
+  weight_decay: 0.0001
+epoches: 202
+flat_epoch: 144
+no_aug_epoch: 12
+train_dataloader:
+  dataset:
+    transforms:
+      policy:
+        epoch:
+        - 4
+        - 144
+        - 190
+  collate_fn:
+    mixup_epochs:
+    - 4
+    - 144
+    stop_epoch: 190

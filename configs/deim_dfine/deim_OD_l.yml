@@ -1,0 +1,33 @@
+# Release copy of the local experiment configuration; see docs/CHANGES.md.
+__include__:
+- ./dfine_OD_l.yml
+- ../base/deim.yml
+output_dir: ./outputs/deim_OD_l
+optimizer:
+  type: AdamW
+  params:
+  - params: ^(?=.*backbone)(?!.*(?:norm|bn)).*$
+    lr: 2.5e-05
+  - params: ^(?=.*(?:encoder|decoder))(?=.*(?:norm|bn)).*$
+    weight_decay: 0.0
+  lr: 0.0005
+  betas:
+  - 0.9
+  - 0.999
+  weight_decay: 0.000125
+epoches: 58
+flat_epoch: 29
+no_aug_epoch: 8
+train_dataloader:
+  dataset:
+    transforms:
+      policy:
+        epoch:
+        - 4
+        - 29
+        - 50
+  collate_fn:
+    mixup_epochs:
+    - 4
+    - 29
+    stop_epoch: 50
