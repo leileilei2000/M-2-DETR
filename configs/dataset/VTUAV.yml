@@ -1,0 +1,38 @@
+# Release copy of the local experiment configuration; see docs/CHANGES.md.
+task: detection
+evaluator:
+  type: CocoEvaluator
+  iou_types:
+  - bbox
+num_classes: 1
+remap_mscoco_category: true
+train_dataloader:
+  type: DataLoader
+  dataset:
+    type: CocoDetection
+    img_folder: ./datasets/VTUAV_det/images/data_ir/train
+    ann_file: ./datasets/VTUAV_det/annotations/train_ir.json
+    return_masks: false
+    transforms:
+      type: Compose
+      ops: null
+  shuffle: true
+  num_workers: 4
+  drop_last: true
+  collate_fn:
+    type: BatchImageCollateFunction
+val_dataloader:
+  type: DataLoader
+  dataset:
+    type: CocoDetection
+    img_folder: ./datasets/VTUAV_det/images/data_ir/val
+    ann_file: ./datasets/VTUAV_det/annotations/val_ir.json
+    return_masks: false
+    transforms:
+      type: Compose
+      ops: null
+  shuffle: false
+  num_workers: 4
+  drop_last: false
+  collate_fn:
+    type: BatchImageCollateFunction
